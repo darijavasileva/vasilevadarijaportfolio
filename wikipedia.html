@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Darija Vasileva | UX Portfolio – Wikipedia Accessibility Audit</title>
+  <meta name="description" content="A WCAG 2.2 Level AA accessibility audit of the Wikipedia iOS app, commissioned by the Wikimedia Foundation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fjord+One&family=Noto+Serif:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=kinetic">
+</head>
+<body class="page-case" data-project="wikipedia">
+  <header class="site-header">
+    <div class="container topbar">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a class="crumb-name" href="index.html">Darija Vasileva</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <span class="crumb-current">UX Portfolio – Wikipedia Accessibility Audit</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="case">
+    <article class="container">
+      <h1>Editing While Invisible: An Accessibility Audit of the Wikipedia iOS App</h1>
+      <p class="case-kicker">A WCAG 2.2 Level AA Accessibility Audit Commissioned by the Wikimedia Foundation • May 18, 2026</p>
+
+      <h2>Part I: The Mobile Contribution Gap</h2>
+      <p>Wikipedia runs on volunteer contribution, yet according to Wikimedia’s Product and Technology Advisory Council, only around 12% of successful edits happen on mobile devices—despite mobile accounting for 60% of Wikipedia’s traffic. As new audiences arrive primarily through phones, and with iOS 26’s Liquid Glass design language introducing transparency, reduced contrast, and smaller tap targets across the system, the question became urgent: is the Wikipedia iOS app actually accessible to the people it needs to reach?</p>
+      <p>Commissioned by the Wikimedia Foundation, our team of four UX design graduate students conducted a comprehensive accessibility audit of the app’s onboarding and editing experience. I focused on the three features that turn a passive reader into an active contributor:</p>
+      <ul>
+        <li>Suggested Edits: Reviewing and submitting quick micro-contributions.</li>
+        <li>Watchlists: Tracking updates and filtering changes on saved articles.</li>
+        <li>Talk Pages: Participating in community discussions and article feedback.</li>
+      </ul>
+
+      <h2>Part II: WCAG 2.2 Testing &amp; Assistive Tech Process</h2>
+      <p>We structured the audit around WCAG 2.2 Level AA conformance, evaluating 38 guidelines across all four principles: Perceivable, Operable, Understandable, and Robust. Rather than relying on automated checkers alone, we tested every criterion hands-on using native iOS assistive technologies: VoiceOver, Switch Control, Voice Control, Dynamic Type, Zoom, Color Filters, and Touch Accommodations.</p>
+      <p>To ground our evaluation in lived user needs, we built two research-backed personas. I co-developed Persona 1: Rory Brookes, a 25-year-old graduate student with dyslexia and a spinal cord injury who relies on Voice Control, speech-to-text, and system-level text customization. Rory represents a tech-savvy user who expects apps to honor iOS accessibility settings natively without requiring workarounds—which directly guided my focus on heading structure, focus behavior, label clarity, and error communication.</p>
+      <figure class="case-shot">
+        <img src="images/wiki-persona-rory.png" alt="Persona 1, Rory Brookes, age 25, who uses text-to-speech, VoiceOver, Switch Control, and other iOS assistive settings.">
+      </figure>
+      <figure class="case-shot">
+        <img src="images/wiki-persona-margaret.png" alt="Persona 2, Margaret Brown, age 55, with low vision, memory delays, and hand tremors, who relies on large Dynamic Type, Zoom, and VoiceOver.">
+      </figure>
+      <p>For each of my three flows, I worked through the WCAG criteria methodically: using the VoiceOver rotor to inspect heading navigation, Switch Control to detect keyboard traps, maximum Dynamic Type to test text reflow, greyscale Color Filters to check color dependency, and contrast checkers on both text and UI controls. Coming into the project completely new to hands-on assistive testing (even having to use Siri mid-audit to reset VoiceOver when gestures stopped responding), I learned to validate every friction point against the criterion’s intent—asking whether the interface would make sense to someone with no alternative way to navigate it.</p>
+
+      <h2>Part III: Key Findings &amp; Prioritized Recommendations</h2>
+      <p>Across suggested edits, watchlists, and talk pages, I uncovered accessibility barriers ranging from critical blockers to subtle usability friction:</p>
+      <figure class="case-shot">
+        <img src="images/wiki-wcag-violations.png" alt="Account creation flow WCAG violations grouped into Tier 1, Tier 2, and Tier 3, including accessible authentication, keyboard access, and focus order.">
+      </figure>
+
+      <h3>1. Edits Became Invisible Without Color (WCAG 1.4.1 Use of Color — Tier 1 Critical)</h3>
+      <p>Finding: In Suggested Edits, the app relies on color alone to distinguish new additions from existing article text. Under greyscale or low-vision conditions, edits disappear into surrounding copy—preventing users from reviewing their own changes.</p>
+      <p>Recommendation: Pair color highlights with redundant non-color indicators such as underlines, strikethroughs, or + and − markers.</p>
+
+      <h3>2. Post-Submission Focus Dropped into Silence (WCAG 3.2.1 On Focus — Tier 2 Important)</h3>
+      <p>Finding: After submitting an edit, VoiceOver focus failed to land on a meaningful element, leaving the screen visually blank and silent with zero audio confirmation that a context change occurred.</p>
+      <p>Recommendation: Programmatically move focus to the first meaningful heading or status confirmation upon every screen transition.</p>
+
+      <h3>3. Undersized Touch Targets in High-Frequency Flows (WCAG 2.5.8 Target Size Minimum — Tier 2 Important)</h3>
+      <p>Finding: The "Show more formatting options" toolbar button, edit summary suggestion chips, and profile segmented controls ("User page" / "Talk") fell below the 24×24px minimum, creating barriers for users with motor impairments or tremors.</p>
+      <p>Recommendation: Expand tap targets and hit-slop padding across core editing and navigation controls.</p>
+
+      <h3>4. Low Contrast on Secondary Editor Text (WCAG 1.4.3 Contrast Minimum — Tier 2 Important)</h3>
+      <p>Finding: While primary body text passed the 4.5:1 threshold, sub-headers, category labels, and metadata rendered at roughly 3.4:1.</p>
+      <p>Recommendation: Darken secondary text tokens in the article editor to guarantee full AA compliance.</p>
+
+      <h3>5. Keyboard Trap in Appearance Modal &amp; Silent Talk Page States (WCAG 2.1.2 — Tier 2 Important)</h3>
+      <p>Finding: The Reading Preferences modal lacked a visible X or Done button—trapping Switch Control users—while Talk Page reply confirmations and disabled publish states lacked VoiceOver live announcements or explanations.</p>
+      <p>Recommendation: Add a clearly labeled close button to modals, implement VoiceOver live regions for status updates, and refine watchlist filter labels (Tier 3 Enhancement).</p>
+
+      <h2>Part IV: Reflection &amp; Takeaways</h2>
+      <p>Holding a phone with VoiceOver turned on revealed a massive gap between knowing WCAG standards in theory and experiencing what failure feels like in practice. Early on, it was easy to wonder whether an unresponsive control was an app bug or user error—pushing through that uncertainty by re-testing from multiple angles taught me how to evaluate interfaces through a second mode of perception.</p>
+      <p>Professionally, this audit solidified a core design principle: accessibility is never a final checklist. Every failure I documented stemmed from an upstream design choice—a subtle color tint, a compact button, or a visual-only success state—made without non-visual or motor-impaired users in mind. When we exclude contributors from mobile editing, we lose perspectives from the very people with the most to share and the fewest alternative paths to participate.</p>
+
+      <div class="case-actions">
+        <button type="button" class="btn btn-primary" id="reveal-btn" data-prototype="https://www.figma.com/deck/krbMym65XqvTB9bOkl44Tt">Reveal Final Deliverable</button>
+        <span class="btn-wrap">
+          <button type="button" class="btn btn-secondary is-locked" id="return-btn" disabled aria-disabled="true">Return to Home</button>
+        </span>
+        <span class="sr-only" id="return-note" aria-live="polite"></span>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-wash" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <h2>Let's build something great together.</h2>
+      <ul class="contact-list">
+        <li>
+          <button type="button" class="contact-btn" id="copy-email">
+            <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
+              <path d="M4 7.5 12 13l8-5.5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+            </svg>
+            <span class="contact-label" aria-live="polite">vasilevadarija@gmail.com</span>
+          </button>
+        </li>
+        <li>
+          <a class="contact-link" href="https://www.linkedin.com/in/darija-vasileva" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
+              <path d="M8 10.5V17M8 7.6v.01M12 17v-3.8a1.8 1.8 0 0 1 3.6 0V17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+            <span>www.linkedin.com/in/darija-vasileva</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/portfolio.js?v=kinetic"></script>
+</body>
+</html>

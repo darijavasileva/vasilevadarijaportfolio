@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Darija Vasileva | UX Portfolio – ShopChef</title>
+  <meta name="description" content="Case study: ShopChef, a smart kitchen companion that turns a recipe into a grocery list.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fjord+One&family=Noto+Serif:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=kinetic">
+</head>
+<body class="page-case" data-project="shopchef">
+  <header class="site-header">
+    <div class="container topbar">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a class="crumb-name" href="index.html">Darija Vasileva</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <span class="crumb-current">UX Portfolio – ShopChef</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="case">
+    <article class="container">
+      <h1>ShopChef, Your Smart Kitchen Companion</h1>
+      <figure class="case-shot">
+        <img src="images/shopchef-title.jpg" alt="ShopChef title slide: Your Smart Kitchen Companion, Team Daeto, Fall 2025, with two phone mockups.">
+      </figure>
+
+      <h2>Part I: The Time and Convenience Problem</h2>
+      <p>ShopChef starts from a familiar kitchen moment. You want to cook, but planning the meal, checking the pantry, and building a grocery list are three separate chores. People who like cooking still abandon a recipe when the path from “this looks good” to “I have what I need” is too long.</p>
+      <p>Interviews and a short diary study pointed to the same friction. Recipes lived in one app, lists in another, and the store trip was a memory test. The opportunity was a companion that keeps the recipe, the missing ingredients, and the list in one calm flow.</p>
+      <figure class="case-shot">
+        <img src="images/shopchef-research.png" alt="Team 3 research board covering live shopping, personality types, demographics, and occupation.">
+      </figure>
+
+      <h2>Part II: Cooking Up the Product</h2>
+      <p>I mapped the flow from a saved recipe to a checked-off aisle, then cut anything that did not help someone get dinner on the table. The core loop became: pick a meal, see what you already have, add only the gaps to a list, and cook with the steps in front of you.</p>
+      <p>Early wireframes stayed deliberately plain so the sequence could be argued before any color arrived. A version that made the list and the recipe fight for the same screen lost the test. Splitting them into two clear modes, with one obvious way back, held up.</p>
+
+      <h2>Part III: ShopChef in Color</h2>
+      <p>Once the flow held, color had a job: show what is already in the kitchen, what still needs buying, and which step you are on. A cool, quiet palette keeps the food as the loudest thing on the screen.</p>
+      <p>The finished interface uses large type for the current step, a persistent list shortcut, and status that does not depend on color alone. The prototype is the place to try that loop with your hands.</p>
+      <figure class="case-shot">
+        <img class="is-phone" src="images/shopchef-ui.png" alt="ShopChef phone interface showing Explore, popular cooking channels, and recommended market items.">
+      </figure>
+
+      <h2>Part IV: Conclusion</h2>
+      <p>ShopChef is a case for taking errands out of the act of cooking. The research narrowed the product to one job, the wireframes proved the sequence, and the final UI makes that sequence feel finished.</p>
+      <p>Reveal the prototype to mark this study complete. Its blue returns to the portfolio only after that click — leaving through the breadcrumb keeps the card in wireframe mode.</p>
+
+      <div class="case-actions">
+        <button type="button" class="btn btn-primary" id="reveal-btn" data-prototype="https://www.figma.com/proto/shopchef-your-smart-kitchen-companion">Reveal Final Deliverable</button>
+        <span class="btn-wrap">
+          <button type="button" class="btn btn-secondary is-locked" id="return-btn" disabled aria-disabled="true">Return to Home</button>
+        </span>
+        <span class="sr-only" id="return-note" aria-live="polite"></span>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-wash" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <h2>Let's build something great together.</h2>
+      <ul class="contact-list">
+        <li>
+          <button type="button" class="contact-btn" id="copy-email">
+            <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
+              <path d="M4 7.5 12 13l8-5.5" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+            </svg>
+            <span class="contact-label" aria-live="polite">vasilevadarija@gmail.com</span>
+          </button>
+        </li>
+        <li>
+          <a class="contact-link" href="https://www.linkedin.com/in/darija-vasileva" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
+              <path d="M8 10.5V17M8 7.6v.01M12 17v-3.8a1.8 1.8 0 0 1 3.6 0V17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+            <span>www.linkedin.com/in/darija-vasileva</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/portfolio.js?v=kinetic"></script>
+</body>
+</html>
